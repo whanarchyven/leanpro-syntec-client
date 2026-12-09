@@ -20,6 +20,8 @@
     "agent/profiles/10.118.82J/OCKrnl.dll": "e7d3fb9a6d7d2e7294bbf061f22bfe45ea2bfde83b7785ac0c47e156fee201a0",
     "agent/profiles/10.118.82J/OCKrnlDrv.dll": "7cba54656e50a3702df8bf683085381b798cbab4abf9c4e0227284aa1ace2e81",
     "agent/profiles/10.118.82J/Syntec.OpenCNC.dll": "d6050e8a05a9876cc048ccf70b26b4c480d3285abf24e78cebb36ba05ba55583",
-    "agent/profiles/10.118.82J/SyntecFS.dll": "1da5a91e8c67e22ad1f53361c490e88746b94a6e5bb7c4870f7af15e23ad8672"
+    "agent/profiles/10.118.82J/SyntecFS.dll": "1da5a91e8c67e22ad1f53361c490e88746b94a6e5bb7c4870f7af15e23ad8672",
+    "agent/profiles/10.118.82J/OCUser.dll": "e3f023b737e400d78a8ae15262b6d8ec7fd2a2a1addfc9b5ad50aa5e92058b33",
+    "agent/profiles/10.118.82J/MMICoreAPI.dll": "a59b90e69f9f23cc40b849ccd0564249996f8659ffb1ad4beeb5690d05b5837c"
   }
 }
