@@ -1,0 +1,25 @@
+{
+  "Files": {
+    "LeanProSyntecFleet.exe": "04feb7bceeb5dcfafede54f435edd6a99c5f0d592a0104602f0561a11357043c",
+    "LeanProSyntecFleet.exe.config": "d3ac458f80301bf7e6b9428a5a479317a613e0145a23d98315a3a3906ba9436a",
+    "Microsoft.Web.WebView2.Core.dll": "43319abb99f77a74cc7e05c987e8e3dc9029bfd95bb2bbb9eef61c4976998313",
+    "Microsoft.Web.WebView2.WinForms.dll": "ad7fa76950f997368c17e8cc83cbaa2e75f8f9b4e66ad793ced7db82cb66caec",
+    "WebView2Loader.dll": "1e6a7d2b10b407073e2f8a9d984e1148d31587e6a9e4617c4148e3d4217e9f61",
+    "agent/CncAgent.exe": "07fcacaffa1610a5b8adc0795a1e19a479e95614faf89ef94b3841b8fc22da76",
+    "agent/CncAgent.exe.config": "524903f9a20c1374b37b72338ae7ffcd7ba22a61a5bcf9e2f555d33b574aea53",
+    "redist/MicrosoftEdgeWebView2Setup.exe": "73a3c800e8f46029116bebd78e617a8036510fadb4d09f0285535b6b009ebcac",
+    "redist/vcredist2005_x86.exe": "8648c5fc29c44b9112fe52f9a33f80e7fc42d10f3b5b42b2121542a13e44adfd",
+    "agent/profiles/pilot/Syntec.OpenCNC.dll": "091f5c5609e6ed7d43fa7bb9cf2634b99464ae89b1844770b635f48f46c29fb0",
+    "agent/profiles/pilot/OCApi.dll": "774f707ce310be48890b317265ea371300db103cfe93c16a38796874a34a13ea",
+    "agent/profiles/pilot/OCKrnl.dll": "763fe97a14ca71c164ce2b31b0529a44308f1b39e103dc58de64975d658bf531",
+    "agent/profiles/pilot/OCKrnlDrv.dll": "7137cb3929431c1458a028604133134a595a98faa2b53b7ff20dc5488d15e1d3",
+    "agent/profiles/pilot/SyntecFS.dll": "cb0233d0c375f838c8dc97b1b57c76d35309e3131e6098a2d5349d1b570cbbd3",
+    "agent/profiles/pilot/Modbus.dll": "12551e1901ae06ed6978e7a33be40833e4a74db84481fd3ea51d3d068695c418",
+    "agent/profiles/10.118.82J/Modbus.dll": "3e4bd6ce12597ba88b79a9b98d47d223833a8d814c7426b0cd5c9ebbb6af9f96",
+    "agent/profiles/10.118.82J/OCApi.dll": "8963ec2f879bacfc693daf1246c97ed0f921bacec10452dc5e0bc00aa9d8f5f5",
+    "agent/profiles/10.118.82J/OCKrnl.dll": "e7d3fb9a6d7d2e7294bbf061f22bfe45ea2bfde83b7785ac0c47e156fee201a0",
+    "agent/profiles/10.118.82J/OCKrnlDrv.dll": "7cba54656e50a3702df8bf683085381b798cbab4abf9c4e0227284aa1ace2e81",
+    "agent/profiles/10.118.82J/Syntec.OpenCNC.dll": "d6050e8a05a9876cc048ccf70b26b4c480d3285abf24e78cebb36ba05ba55583",
+    "agent/profiles/10.118.82J/SyntecFS.dll": "1da5a91e8c67e22ad1f53361c490e88746b94a6e5bb7c4870f7af15e23ad8672"
+  }
+}

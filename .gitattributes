@@ -1,0 +1,5 @@
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+START.txt text eol=crlf
+*.exe binary
+*.dll binary
