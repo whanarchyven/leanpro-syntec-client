@@ -3,3 +3,4 @@
 START.txt text eol=crlf
 *.exe binary
 *.dll binary
+*.exe.config -text
