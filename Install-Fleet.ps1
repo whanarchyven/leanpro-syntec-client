@@ -78,6 +78,21 @@ function Stop-FleetService {
     }
 }
 
+function Set-DesktopShortcut {
+    try {
+        $Desktop = [Environment]::GetFolderPath([Environment+SpecialFolder]::CommonDesktopDirectory)
+        if ([string]::IsNullOrWhiteSpace($Desktop)) { throw 'Windows не вернула папку рабочего стола.' }
+        $Shell = New-Object -ComObject WScript.Shell
+        $Shortcut = $Shell.CreateShortcut((Join-Path $Desktop 'LeanPro Syntec.lnk'))
+        $Shortcut.TargetPath = $Bin
+        $Shortcut.WorkingDirectory = $InstallDir
+        $Shortcut.Description = 'LeanPro · Станки Syntec'
+        $Shortcut.Save()
+    } catch {
+        Write-Warning "Ярлык LeanPro Syntec не создан. $($_.Exception.Message)"
+    }
+}
+
 function Update-ClientFiles($Files) {
     if ((Read-Host 'Подтвердите, что все станки свободны [YES]') -ine 'YES') { exit 1 }
     $Id = [guid]::NewGuid().ToString('N')
@@ -136,6 +151,7 @@ try {
             throw 'Для первой установки запустите Install.cmd.'
         }
         Update-ClientFiles $Manifest.Files.PSObject.Properties
+        Set-DesktopShortcut
         Start-Process -FilePath 'explorer.exe' -ArgumentList ('"{0}"' -f $Bin)
         Write-Host 'Клиент обновлён. Настройки стоек сохранены.'
         exit 0
@@ -175,6 +191,7 @@ try {
     if ($LASTEXITCODE -ne 0) { throw 'Windows не настроила восстановление службы.' }
     $Run = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Run'
     New-ItemProperty -Path $Run -Name $Name -Value ('"{0}"' -f $Bin) -PropertyType String -Force | Out-Null
+    Set-DesktopShortcut
     if (Test-Path -LiteralPath $Config) { Start-Service -Name $Name }
     $Setup = Start-Process -FilePath $Bin -ArgumentList '--configure' -Wait -PassThru
     if ($Setup.ExitCode -eq 0) {
