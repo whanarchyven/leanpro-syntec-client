@@ -1,11 +1,11 @@
 {
   "Files": {
-    "LeanProSyntecFleet.exe": "6c62121ee8b360d3bf9bf1a3ac05d7dfb2593fa578d61b0aaaaddf8695314593",
+    "LeanProSyntecFleet.exe": "d8def5d49d0c342d33ceb82aef2218c4caaeb90a2df880e3297cc9c2c9e74837",
     "LeanProSyntecFleet.exe.config": "d3ac458f80301bf7e6b9428a5a479317a613e0145a23d98315a3a3906ba9436a",
     "Microsoft.Web.WebView2.Core.dll": "43319abb99f77a74cc7e05c987e8e3dc9029bfd95bb2bbb9eef61c4976998313",
     "Microsoft.Web.WebView2.WinForms.dll": "ad7fa76950f997368c17e8cc83cbaa2e75f8f9b4e66ad793ced7db82cb66caec",
     "WebView2Loader.dll": "1e6a7d2b10b407073e2f8a9d984e1148d31587e6a9e4617c4148e3d4217e9f61",
-    "agent/CncAgent.exe": "3d6ccb26ef9841214ea170562d4fc3e7bea553a8e1f0671e030c536f379987f4",
+    "agent/CncAgent.exe": "9cb8101c1937c510868c6bb54c87b0075b5f29c4a5460e560413d9777b3e7295",
     "agent/CncAgent.exe.config": "524903f9a20c1374b37b72338ae7ffcd7ba22a61a5bcf9e2f555d33b574aea53",
     "redist/MicrosoftEdgeWebView2Setup.exe": "73a3c800e8f46029116bebd78e617a8036510fadb4d09f0285535b6b009ebcac",
     "redist/vcredist2005_x86.exe": "8648c5fc29c44b9112fe52f9a33f80e7fc42d10f3b5b42b2121542a13e44adfd",
