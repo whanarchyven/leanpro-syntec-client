@@ -1,5 +1,8 @@
 ﻿#Requires -Version 5.1
-param([switch]$Update)
+param(
+    [switch]$Update,
+    [ValidateSet('Export','Import')][string]$Transfer
+)
 
 $ErrorActionPreference = 'Stop'
 $Identity = [Security.Principal.WindowsIdentity]::GetCurrent()
@@ -7,6 +10,7 @@ $Principal = [Security.Principal.WindowsPrincipal]::new($Identity)
 if (-not $Principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) {
     $Arguments = '-NoLogo -NoProfile -ExecutionPolicy Bypass -File "{0}"' -f $PSCommandPath
     if ($Update) { $Arguments += ' -Update' }
+    if ($Transfer) { $Arguments += ' -Transfer ' + $Transfer }
     $Elevated = Start-Process (Join-Path $PSHOME 'powershell.exe') -Verb RunAs -ArgumentList $Arguments -Wait -PassThru
     exit $Elevated.ExitCode
 }
@@ -136,12 +140,35 @@ try {
     try { $LockHeld = $InstallerLock.WaitOne(0) }
     catch [System.Threading.AbandonedMutexException] { $LockHeld = $true }
     if (!$LockHeld) { throw 'Установка или обновление уже запущены.' }
+    if ($Transfer -and $Update) { throw 'Запустите перенос отдельно от обновления.' }
     $Manifest = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'manifest.json') -Raw | ConvertFrom-Json
     foreach ($File in $Manifest.Files.PSObject.Properties) {
         $Source = Join-Path $PSScriptRoot $File.Name
         if (!(Test-Path -LiteralPath $Source) -or (Get-FileHash -LiteralPath $Source -Algorithm SHA256).Hash -ine $File.Value) {
             throw "Файл повреждён или отсутствует: $($File.Name)"
         }
+    }
+    # Use the verified checkout for exports even when the installed version predates transfer.
+    $SetupMode = '--configure'
+    if ($Transfer -eq 'Import') { $SetupMode = '--import' }
+    if ($Transfer -eq 'Export' -or ($Transfer -eq 'Import' -and $Service)) {
+        if ($Transfer -eq 'Export') {
+            $SetupMode = '--export'
+        } elseif (!(Test-Path -LiteralPath $Bin)) {
+            throw 'Восстановите клиент через Install.cmd и повторите импорт.'
+        } elseif (Get-Process -Name $Name -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowHandle -ne 0 }) {
+            throw 'Закройте окно LeanPro и снова запустите Import.cmd.'
+        }
+        $Tool = Join-Path $PSScriptRoot 'LeanProSyntecFleet.exe'
+        $ToolDir = if ($Transfer -eq 'Import') { $InstallDir } else { $PSScriptRoot }
+        $Setup = Start-Process -FilePath $Tool -WorkingDirectory $ToolDir -ArgumentList $SetupMode -Wait -PassThru
+        if ($Transfer -eq 'Import' -and $Setup.ExitCode -eq 0) {
+            Start-Process -FilePath 'explorer.exe' -ArgumentList ('"{0}"' -f $Bin)
+        }
+        exit $Setup.ExitCode
+    }
+    if ($Transfer -and (Test-Path -LiteralPath $Config)) {
+        throw 'На ПК есть настройки без службы. Восстановите установку перед переносом.'
     }
     if (Get-Process -Name $Name -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowHandle -ne 0 }) {
         throw 'Закройте окно LeanPro и снова запустите команду.'
@@ -193,10 +220,10 @@ try {
     New-ItemProperty -Path $Run -Name $Name -Value ('"{0}"' -f $Bin) -PropertyType String -Force | Out-Null
     Set-DesktopShortcut
     if (Test-Path -LiteralPath $Config) { Start-Service -Name $Name }
-    $Setup = Start-Process -FilePath $Bin -ArgumentList '--configure' -Wait -PassThru
+    $Setup = Start-Process -FilePath $Bin -WorkingDirectory $InstallDir -ArgumentList $SetupMode -Wait -PassThru
     if ($Setup.ExitCode -eq 0) {
         Start-Process -FilePath 'explorer.exe' -ArgumentList ('"{0}"' -f $Bin)
-    }
+    } elseif ($Transfer) { exit $Setup.ExitCode }
 } catch {
     Write-Host $_.Exception.Message -ForegroundColor Red
     [void](Read-Host 'Нажмите Enter')
